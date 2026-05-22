@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: Georgia, 'Times New Roman', serif;
+
+  --color-tomate-50: #fff5f3;
+  --color-tomate-100: #ffe8e3;
+  --color-tomate-200: #ffc9bd;
+  --color-tomate-500: #d8432f;
+  --color-tomate-600: #b82e1f;
+  --color-tomate-700: #8f2218;
+  --color-tomate-800: #6b1a12;
+
+  --color-vert-600: #2e6b3a;
+  --color-vert-700: #1f4d28;
+
+  --color-or-400: #e8b84a;
+  --color-or-500: #d4a017;
+
+  --color-cream: #fff9f0;
+  --color-charcoal: #1c1410;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-cream font-sans text-charcoal antialiased;
+  }
+
+  ::selection {
+    @apply bg-tomate-200 text-tomate-800;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 14px 32px rgba(37, 211, 102, 0.5);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2.5s ease-in-out infinite;
+  }
+}
